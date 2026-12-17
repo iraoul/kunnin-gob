@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#bdfca5">
+<title>Fais un bruit de pigeon</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icone-192.png">
+<link rel="apple-touch-icon" href="icone-192.png">
+<style>
+:root { --ciel:#bdfca5; --herbe:#8fe07f; --encre:#1d2a33; --violet:#b23fb8; --rose:#ffc2dc; --jaune:#ffe14a; --rouge:#e8402f; --blanc:#fffdf6; }
+* { box-sizing:border-box; }
+html,body { margin:0; min-height:100%; }
+body { font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif; color:var(--encre); background:linear-gradient(var(--ciel) 0 46%,var(--herbe) 46%); background-attachment:fixed; display:flex; justify-content:center; }
+main { width:100%; max-width:460px; min-height:100dvh; padding:max(14px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom)); display:flex; flex-direction:column; align-items:center; gap:12px; }
+h1 { font-size:clamp(25px,7.4vw,34px); line-height:1.08; margin:4px 0 0; text-align:center; text-wrap:balance; }
+#sous { margin:0; text-align:center; font-size:16px; }
+#reine { width:min(50vw,200px,24vh); flex:none; overflow:visible; }
+#ventre,#corps { transform-box:fill-box; transform-origin:50% 100%; }
+.carte { width:100%; background:var(--blanc); border:3px solid var(--encre); border-radius:18px; padding:14px 16px; text-align:center; }
+#idee-nom { font-size:23px; font-weight:700; line-height:1.15; }
+#idee-aide { font-size:18px; color:#8d2b92; margin-top:3px; min-height:1.3em; }
+.rang { display:flex; gap:10px; width:100%; }
+button { font:inherit; font-weight:700; color:var(--encre); cursor:pointer; border:3px solid var(--encre); border-radius:14px; background:var(--blanc); padding:11px 12px; min-height:50px; flex:1; touch-action:manipulation; -webkit-tap-highlight-color:transparent; }
+button:active { transform:translateY(2px); }
+button:disabled { opacity:.5; cursor:default; }
+button:focus-visible,input:focus-visible { outline:4px solid #1769d2; outline-offset:2px; }
+.leger { margin-top:10px; font-size:16px; min-height:44px; padding:6px 10px; background:#eefbe6; }
+#micro { flex:none; width:144px; height:144px; border-radius:50%; background:var(--rouge); color:#fff; font-size:19px; line-height:1.1; padding:6px; box-shadow:0 0 0 var(--halo,0px) rgba(232,64,47,.32); }
+#micro.tourne { background:var(--encre); }
+#envoyer { background:var(--jaune); font-size:21px; min-height:62px; }
+label { display:block; font-weight:700; font-size:16px; text-align:left; width:100%; }
+input { font:inherit; font-size:18px; width:100%; margin-top:5px; padding:10px 12px; border:3px solid var(--encre); border-radius:12px; background:#fff; color:var(--encre); }
+#etat { margin:0; min-height:1.4em; font-size:18px; font-weight:700; text-align:center; text-wrap:balance; }
+#etat.souci { color:#9c1c0f; background:var(--blanc); border-radius:10px; padding:6px 10px; }
+#bas { margin:auto 0 0; font-size:14px; text-align:center; }
+[hidden] { display:none !important; }
+@media (prefers-reduced-motion:reduce) { button:active { transform:none; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Fais un bruit de pigeon</h1>
+  <p id="sous">Avec ta bouche. Plus c'est bête, mieux c'est.</p>
+
+  <svg id="reine" viewBox="0 0 200 190" role="img" aria-label="La reine des pigeons, qui gonfle quand elle t'entend">
+    <g id="corps">
+      <path d="M72 168q-8 10-20 10m20-10q-2 12-8 16m8-16q6 8 12 14M128 168q8 10 20 10m-20-10q2 12 8 16m-8-16q-6 8-12 14" fill="none" stroke="#ff9e2c" stroke-width="7" stroke-linecap="round"/>
+      <path d="M100 34c-27 0-35 24-41 49-7 28-27 40-21 63 5 19 28 26 62 26s57-7 62-26c6-23-14-35-21-63-6-25-14-49-41-49z" fill="#b23fb8"/>
+      <path d="M44 106c-14 16-16 36-4 46 10-8 14-24 13-40zM156 106c14 16 16 36 4 46-10-8-14-24-13-40z" fill="#8d2b92"/>
+      <ellipse id="ventre" cx="100" cy="134" rx="40" ry="37" fill="#ffc2dc"/>
+      <circle cx="80" cy="62" r="16" fill="#fff3cf"/><circle cx="120" cy="62" r="16" fill="#fff3cf"/>
+      <circle cx="84" cy="64" r="6" fill="#1d2a33"/><circle cx="115" cy="60" r="6" fill="#1d2a33"/>
+      <path id="bec-bas" d="M88 79q12 10 24 0l-12 10z" fill="#d9542f"/>
+      <path d="M86 77q14-13 28 0-14 8-28 0z" fill="#ff8b57"/>
+      <path d="M74 38l-5-25 15 12 16-19 16 19 15-12-5 25q-26-9-52 0z" fill="#ffe14a" stroke="#d9b400" stroke-width="2" stroke-linejoin="round"/>
+    </g>
+  </svg>
+
+  <section class="carte" id="idee" aria-live="polite">
+    <div id="idee-nom"></div>
+    <div id="idee-aide"></div>
+    <div class="rang">
+      <button class="leger" id="autre">Autre idée</button>
+      <button class="leger" id="libre">Ce que je veux</button>
+    </div>
+  </section>
+
+  <button id="micro">Enregistrer</button>
+
+  <section class="carte" id="relire" hidden>
+    <div class="rang">
+      <button id="ecouter">Écouter</button>
+      <button id="refaire">Refaire</button>
+    </div>
+    <label style="margin:12px 0">Ton surnom
+      <input id="surnom" maxlength="24" autocomplete="nickname" placeholder="Pour savoir qui l'a fait">
+    </label>
+    <div class="rang"><button id="envoyer">Envoyer</button></div>
+  </section>
+
+  <p id="etat" role="status"></p>
+  <p id="bas">En envoyant, tu acceptes qu'on entende ton bruit dans un jeu de pigeons.</p>
+</main>
+<script>
+'use strict';
+// L'adresse du relais Google, posée au moment de la mise en ligne. Sur ce PC seulement, ?relais= la remplace pour les tests.
+const RELAIS = (['127.0.0.1', 'localhost'].includes(location.hostname) && new URLSearchParams(location.search).get('relais')) || 'https://script.google.com/macros/s/AKfycbzpmRznYUj4lS78ytDHVDlJkrv3SAIwMsmsqNRZ0FkPIiQ92IVaUskbdPYSiHxAWwT9WA/exec';
+const DUREE_MAX = 20;
+// Les clés sont celles de « Mes bruits » : le son arrive rangé avec le bon bruit.
+const IDEES = [
+  ['pop', 'Un œuf sort', 'POP, avec la joue'],
+  ['tape', 'Une claque sur un gros ventre', 'PAF, ploc, pouet'],
+  ['eclos', 'Un bébé pigeon sort de l\'œuf', 'un petit « cui »'],
+  ['claque', 'Une énorme baffe', 'SCHLAC !'],
+  ['glouglou', 'La reine boit tout', 'glou glou glou'],
+  ['cri', 'Mille pigeons en délire', 'CROOOUUU !'],
+  ['ronron', 'On gratouille la reine', 'rrrou rrrou'],
+  ['splat', 'Un œuf s\'écrase', 'SPLATCH, ou un prout'],
+  ['elastique', 'Un ventre élastique', 'BOÏÏÏNG'],
+  ['boum', 'Un pigeon géant tombe', 'BOUUUM'],
+  ['broie', 'Un broyeur', 'krrr scrontch'],
+  ['miam', 'Elle mange un passant', 'gnam, gloups, et un rot'],
+  ['aaah', 'Un passant se fait attraper', 'AAAAAH !'],
+  ['bonk', 'Deux têtes se cognent', 'BONK'],
+  ['mue', 'Elle se transforme', 'gnnniiii… PLOP'],
+  ['achat', 'Tu achètes un truc', 'tadaa, kching'],
+  ['vide', 'Un ventre qui a faim', 'gargouillis'],
+  ['pigeon_flap', 'Il bat des ailes', 'frrr frrr'],
+  ['pigeon_squawk', 'Un pigeon pas content', 'COUAC !'],
+  ['pigeon_peck', 'Il picore', 'toc, tic, toc'],
+  ['pigeon_splash', 'Il part en morceaux', 'SPROTCH'],
+  ['main_void', 'La claque rate', 'pfff'],
+  ['main_whoosh', 'Une main géante arrive', 'fouiiit'],
+  ['main_power', 'Tout explose', 'BRAOUM'],
+];
+const LIBRE = ['', 'Ce que tu veux', 'un cri, un objet, un truc qui grince…'];
+
+const $ = id => document.getElementById(id);
+const garde = { lire(c) { try { return localStorage.getItem(c) || ''; } catch { return ''; } }, mettre(c, v) { try { localStorage.setItem(c, v); } catch {} } };
+// Le code d'invitation est dans le lien (#c=…) : l'appli installée n'a plus le lien, elle s'en souvient.
+const lien = /(?:^|[#&])c=([A-Za-z0-9]{12,64})/.exec(location.hash);
+if (lien) garde.mettre('code', lien[1]);
+
+let idee = LIBRE, pile = [], prise = null, flux = null, enregistreur = null, contexte = null, boucle = 0, limite = 0, demande = false;
+const lecteur = new Audio();
+
+function dire(texte, souci = false) { $('etat').textContent = texte; $('etat').classList.toggle('souci', souci); }
+function montrerIdee(i) { idee = i; $('idee-nom').textContent = i[1]; $('idee-aide').textContent = i[2]; $('libre').disabled = i === LIBRE; }
+function autreIdee() {
+  if (!pile.length) pile = IDEES.slice().sort(() => Math.random() - .5);
+  montrerIdee(pile.pop());
+}
+function gonfler(n) {
+  const doux = matchMedia('(prefers-reduced-motion:reduce)').matches ? .25 : 1;
+  $('ventre').style.transform = `scale(${1 + n * .55 * doux},${1 + n * .4 * doux})`;
+  $('corps').style.transform = `scale(${1 + n * .08 * doux},${1 + n * .05 * doux})`;
+  $('bec-bas').style.transform = `translateY(${n * 12 * doux}px)`;
+  $('micro').style.setProperty('--halo', `${Math.round(n * 26)}px`);
+}
+
+// ------------------------------------------------ enregistrer
+async function demarrer() {
+  if (demande) return;
+  demande = true;
+  lecteur.pause();
+  if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === 'undefined') {
+    demande = false;
+    return dire('Ici, le micro est bloqué. Ouvre cette page dans Chrome ou Safari.', true);
+  }
+  try {
+    // Les filtres d'appel effacent justement les « pop » et les « pfff » : on les coupe.
+    flux = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+  } catch (e) {
+    demande = false;
+    return dire(e.name === 'NotFoundError' ? 'Je ne trouve pas de micro.' : 'Il faut autoriser le micro pour enregistrer. S\'il ne demande rien, ouvre la page dans Chrome ou Safari.', true);
+  }
+  const type = ['audio/webm;codecs=opus', 'audio/mp4', 'audio/ogg;codecs=opus'].find(t => MediaRecorder.isTypeSupported(t));
+  const bouts = [];
+  enregistreur = new MediaRecorder(flux, { ...(type && { mimeType: type }), audioBitsPerSecond: 128000 });
+  enregistreur.ondataavailable = e => { if (e.data.size) bouts.push(e.data); };
+  enregistreur.onstop = () => finir(new Blob(bouts, { type: (enregistreur.mimeType || type || 'audio/webm').split(';')[0] }));
+  contexte = new (window.AudioContext || window.webkitAudioContext)();
+  const mesure = contexte.createAnalyser();
+  mesure.fftSize = 1024;
+  contexte.createMediaStreamSource(flux).connect(mesure);
+  const points = new Float32Array(mesure.fftSize);
+  const depart = performance.now();
+  let fort = 0, vu = 0;
+  enregistreur.start();
+  demande = false;
+  $('micro').classList.add('tourne');
+  $('autre').disabled = $('libre').disabled = true;
+  dire('Vas-y !');
+  const image = () => {
+    mesure.getFloatTimeDomainData(points);
+    let pic = 0;
+    for (const x of points) pic = Math.max(pic, Math.abs(x));
+    vu = Math.max(vu, pic);
+    fort = Math.max(Math.min(1, Math.sqrt(pic) * 1.25), fort * .86);
+    gonfler(fort);
+    $('micro').textContent = `Arrêter ${Math.floor((performance.now() - depart) / 1000)} s`;
+    $('micro').dataset.pic = vu.toFixed(3);
+    boucle = requestAnimationFrame(image);
+  };
+  image();
+  limite = setTimeout(arreter, DUREE_MAX * 1000);
+}
+
+function arreter() { if (enregistreur?.state === 'recording') enregistreur.stop(); }
+
+function finir(blob) {
+  cancelAnimationFrame(boucle);
+  clearTimeout(limite);
+  flux.getTracks().forEach(t => t.stop());
+  contexte.close();
+  gonfler(0);
+  $('micro').classList.remove('tourne');
+  $('micro').textContent = 'Enregistrer';
+  $('autre').disabled = false;
+  $('libre').disabled = idee === LIBRE;
+  if (blob.size < 200 || Number($('micro').dataset.pic) < .004) return dire('Je n\'ai rien entendu. Rapproche-toi et recommence.', true);
+  prise = blob;
+  if (lecteur.src) URL.revokeObjectURL(lecteur.src);
+  lecteur.src = URL.createObjectURL(blob);
+  $('micro').hidden = true;
+  $('relire').hidden = false;
+  dire('');
+  $('ecouter').focus({ preventScroll: true });
+}
+
+function recommencer() {
+  lecteur.pause();
+  prise = null;
+  $('relire').hidden = true;
+  $('micro').hidden = false;
+}
+
+// ------------------------------------------------ envoyer, sans jamais perdre un bruit
+const base = new Promise((oui, non) => {
+  const r = indexedDB.open('bruits', 1);
+  r.onupgradeneeded = () => r.result.createObjectStore('file', { keyPath: 'id' });
+  r.onsuccess = () => oui(r.result);
+  r.onerror = () => non(r.error);
+});
+base.catch(() => {});
+async function rayon(mode, geste) {
+  const t = (await base).transaction('file', mode), r = geste(t.objectStore('file'));
+  return new Promise((oui, non) => { t.oncomplete = () => oui(r.result); t.onerror = t.onabort = () => non(t.error); });
+}
+const enBase64 = blob => new Promise((oui, non) => {
+  const l = new FileReader();
+  l.onload = () => oui(l.result.slice(l.result.indexOf(',') + 1));
+  l.onerror = () => non(l.error);
+  l.readAsDataURL(blob);
+});
+const neufId = () => Array.from(crypto.getRandomValues(new Uint8Array(16)), o => o.toString(16).padStart(2, '0')).join('');
+
+class Refus extends Error {}
+async function poster(b) {
+  const coupe = new AbortController(), delai = setTimeout(() => coupe.abort(), 45000);
+  try {
+    const r = await fetch(RELAIS, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, redirect: 'follow', credentials: 'omit', cache: 'no-store', signal: coupe.signal,
+      body: JSON.stringify({ action: 'envoyer', code: garde.lire('code'), id: b.id, bruit: b.bruit, surnom: b.surnom, type: b.blob.type, son: await enBase64(b.blob) }) });
+    const rendu = await r.json();
+    if (!rendu.ok) throw new Refus(rendu.raison);
+  } finally { clearTimeout(delai); }
+}
+
+let enCours = null;
+/** Envoie tout ce qui attend. Rend '' si la file est vide, sinon la raison. */
+function vider() {
+  return enCours ||= (async () => {
+    for (const b of await rayon('readonly', r => r.getAll())) {
+      try { await poster(b); } catch (e) { return e instanceof Refus ? e.message : 'reseau'; }
+      await rayon('readwrite', r => r.delete(b.id));
+      garde.mettre('envoyes', String(Number(garde.lire('envoyes')) + 1));
+    }
+    return '';
+  })().finally(() => { enCours = null; });
+}
+const RAISONS = {
+  lien: 'Ce lien n\'est pas valable. Redemande-le à la personne qui te l\'a donné.',
+  debit: 'Trop de bruits d\'un coup ! Le tien est gardé ici : reviens dans une heure, il partira tout seul.',
+  reseau: 'Pas de réseau. Ton bruit est gardé ici : il partira quand tu rouvriras la page.',
+};
+
+async function envoyer() {
+  if (!prise || $('envoyer').disabled) return;
+  $('envoyer').disabled = $('refaire').disabled = true;
+  dire('J\'envoie…');
+  const surnom = $('surnom').value.trim();
+  garde.mettre('surnom', surnom);
+  const b = { id: neufId(), bruit: idee[0], surnom, blob: prise };
+  let raison;
+  try {
+    await rayon('readwrite', r => r.put(b));
+    // Si un envoi tournait déjà, il a lu la file avant ce bruit : on repasse.
+    if (enCours) await enCours;
+    raison = await vider();
+  } catch {
+    // Navigation privée : pas de réserve possible, on envoie directement.
+    try { await poster(b); raison = ''; } catch (e) { $('envoyer').disabled = $('refaire').disabled = false; return dire(RAISONS[e.message] && e instanceof Refus ? RAISONS[e.message] : 'L\'envoi n\'a pas marché. Réessaie.', true); }
+  }
+  $('envoyer').disabled = $('refaire').disabled = false;
+  recommencer();
+  autreIdee();
+  if (raison) return dire(RAISONS[raison] || 'L\'envoi n\'a pas marché. Ton bruit est gardé ici, il repartira plus tard.', true);
+  const n = Number(garde.lire('envoyes'));
+  dire(n > 1 ? `Envoyé ! Ça t'en fait ${n}. Encore un ?` : 'Envoyé ! Tu en fais un autre ?');
+}
+
+$('micro').onclick = () => enregistreur?.state === 'recording' ? arreter() : demarrer();
+$('ecouter').onclick = () => { if (lecteur.paused) { lecteur.currentTime = 0; lecteur.play().catch(() => dire('Je n\'arrive pas à le rejouer, mais tu peux l\'envoyer.', true)); } else lecteur.pause(); };
+lecteur.onplay = () => { $('ecouter').textContent = 'Stop'; };
+lecteur.onpause = lecteur.onended = () => { $('ecouter').textContent = 'Écouter'; };
+$('refaire').onclick = () => { recommencer(); dire(''); };
+$('envoyer').onclick = envoyer;
+$('surnom').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); envoyer(); } };
+$('autre').onclick = autreIdee;
+$('libre').onclick = () => montrerIdee(LIBRE);
+$('surnom').value = garde.lire('surnom');
+autreIdee();
+
+if (!garde.lire('code')) dire(RAISONS.lien, true);
+else {
+  const rattraper = async () => {
+    try {
+      const n = (await rayon('readonly', r => r.count()));
+      if (n && !await vider()) dire(n > 1 ? `Tes ${n} bruits en attente sont partis !` : 'Ton bruit en attente est parti !');
+    } catch {}
+  };
+  rattraper();
+  addEventListener('online', rattraper);
+}
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>
